@@ -217,7 +217,7 @@ const Requests = {
 
 async function submitChange(type, base, opts = {}) {
   const user = Auth.current();
-  if (!user) { location.replace('index.html'); return { status: 'cancelled' }; }
+  if (!user) { location.replace('../index.html'); return { status: 'cancelled' }; }
   const def = Changes[type];
   const custom = opts.fields || [];
   const isOwner = user.role === 'owner';

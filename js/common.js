@@ -478,11 +478,11 @@ const Auth = {
     const u = this.peek();
     if (u) logAction('Security', 'Logout', '', u);
     this.end();
-    location.href = 'index.html';
+    location.href = '../index.html';
   },
   require(roles) {
     const user = this.current();
-    if (!user) { location.replace('index.html'); return null; }
+    if (!user) { location.replace('../index.html'); return null; }
     if (roles && roles.indexOf(user.role) === -1) {
       flash('You do not have access to that page.', 'error');
       location.replace('dashboard.html');
@@ -737,11 +737,11 @@ function startIdleWatch() {
   ['click', 'keydown', 'mousemove', 'scroll', 'touchstart'].forEach(ev => document.addEventListener(ev, () => Auth.touch(), { passive: true }));
   setInterval(() => {
     const s = Auth.readSession();
-    if (!s) { location.replace('index.html'); return; }
+    if (!s) { location.replace('../index.html'); return; }
     if (Date.now() - s.last > Auth.idleLimit) {
       Auth.end();
       flash('You were logged out because of inactivity.', 'error');
-      location.replace('index.html');
+      location.replace('../index.html');
     }
   }, 5000);
 }

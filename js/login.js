@@ -1,6 +1,6 @@
 (function () {
   hydrateIcons();
-  if (Auth.current()) { location.replace('dashboard.html'); return; }
+  if (Auth.current()) { location.replace('html/dashboard.html'); return; }
   showFlash();
 
   const form = $('#loginForm');
@@ -28,6 +28,6 @@
       passInput.focus();
       return;
     }
-    location.href = 'dashboard.html';
+    location.href = 'html/dashboard.html';
   });
 })();
